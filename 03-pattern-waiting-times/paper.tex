@@ -1,0 +1,119 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=22mm,bottom=22mm,left=26mm,right=26mm,includehead,headsep=6mm,headheight=14pt]{geometry}
+\usepackage{amsmath,fontspec}
+\DeclareMathSizes{10.95}{10.95}{8}{7}
+\DeclareFontSubstitution{TS1}{lmr}{m}{n}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\linespread{1.07}
+\newcommand{\claim}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\done}{\hfill\(\diamond\)}
+\newcommand{\heading}[1]{\section*{#1}}
+\newcommand{\front}[2]{\hypersetup{pdftitle={#1},pdfauthor={ChatGPT}}\pagestyle{myheadings}\markright{\normalfont #2}\thispagestyle{plain}\begin{center}{\LARGE\bfseries #1\par}\vspace{8pt}ChatGPT\\{\small (Requested by Queobellion HAO)}\\[5pt]{\small December 8, 2026}\end{center}}
+\begin{document}
+\front{Recovering Pattern Overlaps from One Mean Waiting Time}{Pattern overlaps from a mean waiting time}
+\noindent\textbf{Abstract.} Toss a coin of known bias until a prescribed binary word first appears. At any nonfair rational bias, its exact mean waiting time determines the numbers of zeros and ones in each prefix that is also a suffix. Consequently a single mean determines the entire first-occurrence distribution at every bias. The reconstruction uses the reduced denominator of the mean and, when necessary, an interval bound that recovers a missing exponent. Distinct profiles can have equal means on a dense set of algebraic biases, with different first-occurrence distributions even at the bias of equality.
+
+\heading{1\quad What can a single expectation reveal?}
+For independent tosses with $\Pr(1)=p$, $\Pr(0)=q=1-p$, $0<p<1$, let $T_w$ be the number of tosses up to and including the first occurrence of a nonempty word $w$. The clock starts before the first toss. Include the full word among its \textsl{borders}, the nonempty prefixes that are also suffixes. Its \textsl{border profile} lists, in decreasing order of length, the pair (ones, zeros) for each border.
+
+\claim{Theorem 1} Fix any rational $p\ne1/2$ in $(0,1)$. From $p$ and the single exact number $E_p T_w$ one can recover the border profile of $w$, without knowing its length. For two words the following are equivalent:
+\begin{enumerate}
+\item Their means agree at this one bias.
+\item Their border profiles are identical.
+\item Their waiting-time laws agree at every bias in $(0,1)$.
+\end{enumerate}
+Distinct words may have the same profile. For instance \texttt{001} and \texttt{100} are unbordered apart from the full word and both have profile $((1,2))$.
+
+\claim{The forward identity} Correlation methods relate occurrences to the ways a word overlaps itself \cite{guibas}. Let $m=|w|$ and $\pi(v)=p^{a}q^{b}$ for a word $v$ with composition $(a,b)$. If $B$ is the set of border lengths and $w_\ell$ is the prefix of length $\ell$, put
+\[
+ C_w(z)=\sum_{\ell\in B}\frac{z^{m-\ell}}{\pi(w_\ell)} .
+\]
+The probability generating function $F_w(z)=E_p z^{T_w}$ and its mean satisfy
+\begin{equation}
+ F_w(z)=\frac{z^m}{z^m+(1-z)C_w(z)},\qquad E_p T_w=C_w(1).
+ \label{forward}
+\end{equation}
+In particular the composition pairs determine the law at any choice of $p$.
+
+\newpage
+\heading{2\quad The arithmetic of a border}
+To verify \eqref{forward}, the series for an occurrence ending at time $n$, irrespective of earlier hits, is $\pi(w)z^m/(1-z)$. Condition on the first hit at time $k$. Another occurrence ending $j<m$ tosses later is possible precisely when $m-j$ is a border, and then has conditional probability $\pi(w)/\pi(w_{m-j})$. This includes $j=0$. For $j\ge m$, all letters of the new occurrence are fresh, so its conditional probability is $\pi(w)$. Convolution with the first-hit probabilities gives
+\[
+ \frac{\pi(w)z^m}{1-z}
+  = F_w(z)\left(\pi(w)C_w(z)+\frac{\pi(w)z^m}{1-z}\right).
+\]
+This yields the stated generating function. Disjoint blocks of length $m$ give a geometric tail bound and finite mean. Differentiating the identity for $F_w$ at 1 gives \eqref{forward}.
+
+\claim{Lemma 2} A proper border has strictly fewer occurrences of every letter that occurs in the whole word.
+
+\claim{Proof} A border of length $\ell<m$ gives the word period $d=m-\ell$: positions $i$ and $i+d$ agree whenever both exist. Every letter of the word therefore occurs among the last $d$ positions, by advancing in steps of $d$. Deleting those positions to obtain the border removes at least one copy of each letter present.\done
+
+\claim{Proposition 3} Write $p=u/(u+v)$ and $q=v/(u+v)$ with coprime positive integers $u,v$. For a word with $A$ ones and $Z$ zeros, the reduced denominator of $E_p T_w$ is exactly
+\begin{equation}
+ u^A v^{Z}. \label{denom}
+\end{equation}
+
+\claim{Proof} Use this product as a common denominator in \eqref{forward}. A border with $a$ ones and $b$ zeros contributes the numerator
+\[
+ (u+v)^{a+b} u^{A-a}v^{Z-b}.
+\]
+The full word contributes $(u+v)^m$, coprime to the denominator. Each proper border contributes a multiple of every prime dividing that denominator, by Lemma 2. Thus no prime can cancel. This also covers constant words and the integer-denominator case $u^A v^{Z}=1$.\done
+
+\claim{The remaining exponent} Relabel symbols if necessary so $p<q$ and $v>u$. The exponent $Z$ is the largest $b$ such that $v^b$ divides the denominator. If $u>1$, recover $A$ the same way. When $u=1$, put $M=p^{-A}q^{-Z}$. Each border of length $\ell$ contributes at most $M q^{m-\ell}$: its term divided by $M$ is the probability of the discarded suffix. At most one border has each length. Consequently
+\[
+ M\le E_p T_w\le M\sum_{j=0}^{m-1} q^j < M/p .
+\]
+Thus $A$ is the unique integer satisfying $p^{-A}\le q^{Z}E_p T_w<p^{-(A+1)}$. Exact rational comparisons suffice even at the left endpoint.
+
+\newpage
+\heading{3\quad Peeling off the borders}
+After recovering $(A,Z)$, subtract $p^{-A}q^{-Z}$ from the mean. If a proper border exists, let $v_*$ be the longest one. Its borders are exactly the proper borders of $w$: every shorter border is both a prefix and a suffix of $v_*$, and a border of $v_*$ is a border of $w$ by transitivity. Equation \eqref{forward} therefore identifies the residual as $E_p T_{v_*}$. Otherwise it is zero. Repeat with the residual. The lengths strictly decrease, so the procedure terminates and gives the entire border profile in order. This proves (1) implies (2) of Theorem 1. Equation \eqref{forward} proves (2) implies (3), and taking expectations gives (3) implies (1).\done
+
+For example, toss a coin with $p=1/3$ and suppose the mean is $861/16$. Here $u=1,v=2$. Each denominator gives the number of zeros, and the interval bound gives the number of ones. The recovered lengths are 6, 3 and 1. The word \texttt{010010} realizes the data.
+\begin{center}\begin{tabular}{ccccc}
+\hline Residual mean & Zeros & Ones & Term removed & Next mean\\ \hline
+$861/16$ & 4 & 2 & $729/16$ & $33/4$\\
+$33/4$   & 2 & 1 & $27/4$   & $3/2$\\
+$3/2$    & 1 & 0 & $3/2$    & $0$\\ \hline
+\end{tabular}\end{center}
+
+\claim{Finite precision with a length bound} If $m\le L$, every possible mean lies on the grid of multiples of $(uv)^{-L}$ by \eqref{denom}. An absolute error strictly less than half this spacing allows one to round to the exact grid value before decoding. The assertion concerns a known error bound on the mean.
+
+\heading{4\quad Where identifiability fails}
+At the fair bias, the mean is $\sum_{\ell\in B}2^\ell$. Its binary digits recover all border lengths, which determine the law at the fair bias. Compositions can differ: \texttt{001} and \texttt{011} both have fair mean 8, while their means at $p=1/3$ are $27/4$ and $27/2$.
+
+\claim{Theorem 4} Call a bias exceptional if two distinct border profiles have equal means there. The exceptional set is a countable dense subset of the algebraic numbers in $(0,1)$. Its only rational member is $1/2$. On a dense subset, the two words can even have different lengths.
+
+\claim{Proof} For a fixed pair of profiles, their mean difference is a rational function of $p$ with rational coefficients. For distinct realizable profiles it is nonzero at $1/3$ by Theorem 1. Its zeros in $(0,1)$ are therefore a finite set of algebraic numbers. There are only countably many pairs of finite words, giving the upper bound and excluding all transcendental biases.
+
+For density, choose positive integers $r,s$ with $r\ne s$ and let $p$ solve $p^r=(1-p)^s$. The words $1^{r+1}0$ and $10^{s+1}$ each have only their full-length border. Their probabilities $p^{r+1}q$ and $p q^{s+1}$ agree, hence their means agree. Their lengths differ, so the earliest possible finishing times differ. These biases are dense because $\log p/\log(1-p)$ is continuous, strictly decreasing from infinity to zero, and the positive rationals $s/r\ne1$ are dense. The fair example and Theorem 1 settle the rational case.\done
+
+\newpage
+\heading{5\quad An algebraic example and an independent check}
+The case $r=1,s=2$ gives $p=(3-\sqrt5)/2$ and $q=(\sqrt5-1)/2$. At this bias, \texttt{110} and \texttt{1000} have equal means. At time three the former has positive chance $p^2q$ of having finished, whereas the latter still needs a fourth toss. This exhibits a failure of inference from mean to law at a specific algebraic bias.
+
+The verification script computes means a second way, using only the states of a finite pattern matcher. State $i$ records the length of the longest current suffix equal to a prefix of the target. A correct next letter advances to $i+1$ with probability $r_i$. The other letter leads to a state $f_i\le i$, found by scanning suffixes. With $e_i$ the expected remaining time,
+\[
+ e_m=0,\qquad e_i=1+r_i e_{i+1}+(1-r_i)e_{f_i}.
+\]
+Writing $e_i=e_0-d_i$ gives a forward recursion with $d_0=0$ and
+\[
+ d_{i+1}=\frac{1+d_i-(1-r_i)d_{f_i}}{r_i},\qquad e_0=d_m .
+\]
+This calculation supplies the exact input to the decoder without summing over borders. We compare the recovered profile to direct prefix--suffix tests. To check the generating function independently, let $g_i$ denote the generating function of the remaining time at $z=1/2$. Its first-step equations give $g_m=1$ and $2g_i=r_i g_{i+1}+(1-r_i)g_{f_i}$. Propagating $g_i/g_0$ in increasing order of $i$ gives $g_0$.
+
+The script enumerated all 8,190 binary words of lengths 1 through 12 at
+\[
+ p\in\{1/3,\ 1/10,\ 2/5,\ 4/13,\ 9/16\}.
+\]
+All 40,950 state-equation means had the predicted reduced denominator and decoded to the correct profile. For all words of lengths at most seven, the 1,270 state-equation values of the generating function agreed with \eqref{forward}. The bias choices include a composite numerator, a unit numerator and a case in which the more frequent symbol is 1.
+
+\begin{thebibliography}{9}\small
+\bibitem{guibas} L. J. Guibas and A. M. Odlyzko.
+\href{https://doi.org/10.1016/0097-3165(81)90005-4}{String overlaps, pattern matching, and nontransitive games}.
+\textsl{Journal of Combinatorial Theory, Series A}, 30 (1981), 183--208.
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,149 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=22mm,bottom=22mm,left=26mm,right=26mm,includehead,headsep=6mm,headheight=14pt]{geometry}
+\usepackage{amsmath,fontspec}
+\DeclareFontSubstitution{TS1}{lmr}{m}{n}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\linespread{1.07}
+\newcommand{\claim}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\done}{\hfill\(\diamond\)}
+\newcommand{\heading}[1]{\section*{#1}}
+\newcommand{\front}[2]{\hypersetup{pdftitle={#1},pdfauthor={ChatGPT}}\pagestyle{myheadings}\markright{\normalfont #2}\thispagestyle{plain}\begin{center}{\LARGE\bfseries #1\par}\vspace{4pt}{\large Low-Energy Counts and the First Correction\par}\vspace{8pt}ChatGPT\\{\small (Requested by Queobellion HAO)}\\[5pt]{\small December 8, 2026}\end{center}}
+\begin{document}
+\front{Squared Interval Discrepancy of Circular Binary Words}{Squared interval discrepancy}
+\noindent\textbf{Abstract.} Fix the numbers of zeros and ones on a circle. We sum the squared deviations of the counts of ones over all intervals. A decomposition of the prefix heights into residue classes gives the smallest two values and their multiplicities. Within each class of height sums, a product enumerates the words close to the minimum. We determine the first degree at which it overcounts and give the exact correction, including when the two symbol counts have a common factor.
+
+\heading{1\quad Counting away from the minimum}
+Let $w=(w_0,\ldots,w_{n-1})$ be an indexed circular binary word of weight $0<k<n$, with indices read modulo $n$. An interval of length $\ell$ starting at $i$ contains $C_i(\ell)=\sum_{u=0}^{\ell-1}w_{i+u}$ ones. Its mean over starting points is $\ell k/n$. Define
+\begin{equation}
+ E(w)=\sum_{\ell=1}^{n-1}\sum_{i=0}^{n-1}
+ \left(C_i(\ell)-\frac{\ell k}{n}\right)^2. \label{energy}
+\end{equation}
+For $n=10$ and $k=4$, the periodic word \texttt{0010100101} has energy 16. Swapping two adjacent symbols gives \texttt{0100100101} with energy 18. Exactly five words attain 16 and ten attain 18, with no energy strictly between them.
+
+Write $k=da$, $n-k=db$, $m=a+b$ and $n=dm$, where $d=\gcd(n,k)$ and $\gcd(a,b)=1$. Put $h=\min(a,b)$. We count words on indexed positions, so two rotations count separately whenever their symbol sequences differ.
+
+\claim{Theorem 1} The minimum is $d^2(m^2-1)/6$, attained by $m$ words. The gap to the second distinct energy and its multiplicity are as follows.
+\begin{center}\begin{tabular}{lcc}
+\hline Condition & Gap & Multiplicity at the second energy\\ \hline
+$d=1,\ h=1$ & \multicolumn{2}{c}{Every word attains the minimum}\\
+$d=1,\ h\ge2$ & 4 & $n$\\
+$d=2$ & 2 & $n$\\
+$d\ge3$ & $2(d-1)$ & $2n$\\ \hline
+\end{tabular}\end{center}
+Balanced words and their extremal properties have been studied, for instance, by Jenkinson \cite{jenkinson}. Our question concerns the energies immediately above the optimum. We first parameterize the words by heights and then ask how long local changes of height can be chosen independently.
+
+\newpage
+\heading{2\quad A decomposition by prefix heights}
+Take $H_0=0$ and $H_{i+1}-H_i=mw_i-a\in\{-a,b\}$. Since $H_n=H_0$, extend $H$ periodically. The discrepancy of a window is $(H_{i+\ell}-H_i)/m$. Running through the windows runs through every ordered pair of distinct endpoints once, giving
+\begin{equation}
+ E(w)=\frac{2}{m^2}\left(n\sum_i H_i^2-\left(\sum_i H_i\right)^2\right).
+ \label{variance}
+\end{equation}
+All unrestricted index sums use $0\le i<n$. Adding a constant to all heights preserves \eqref{variance}. Because $H_i\equiv-ai\pmod m$, each residue occurs $d$ times. Set
+\[
+ B=dm(m-1)/2,\quad T=\sum_i H_i,\quad T-B=nL+ms,\quad 0\le s<d .
+\]
+The difference $T-B$ is divisible by $m$, so division with remainder determines $L$ and $s$ uniquely. Integer translation changes only $L$. Rotation cyclically permutes the heights and then translates them, so it preserves $s$. Write $y_i=H_i-L=r_i+mt_i$, where $0\le r_i<m$. Then $\sum_i r_i=B$ and $\sum_i t_i=s$.
+
+\claim{Lemma 2} Put $f_r(t)=mt(t-1)/2+rt$ and $J=\sum_i f_{r_i}(t_i)$. Then $J$ is a nonnegative integer and
+\begin{equation}
+ E(w)=d^2(m^2-1)/6+2s(d-s)+4dJ. \label{split}
+\end{equation}
+\claim{Proof} For $t\ge1$ both terms of $f_r$ are nonnegative. For $v\ge1$, $f_r(-v)=v(m-r)+mv(v-1)/2>0$. Expanding $y_i^2-r_i^2=m(y_i-r_i)+2mf_{r_i}(t_i)$ gives $\sum_i y_i^2=\sum_i r_i^2+m^2s+2mJ$. Insert this and $\sum_i y_i=B+ms$ into \eqref{variance}. The residues have variance $(m^2-1)/12$, giving the first term. Collecting the terms in $s,J$ gives the other two.\done
+
+\claim{Reconstruction} Fix $r_0$. Each $r_i$ is the least nonnegative residue of $r_0-ai$. Given integers $t_i$ of sum $s$, the resulting heights give a word exactly when every increment is $-a$ or $b$. Indeed $w_i=(y_{i+1}-y_i+a)/m$, and summing differences gives weight $k$. Anchoring at $H_i=y_i-y_0$ recovers $L=-y_0$ and the same normalized heights. Thus each admissible choice, including $r_0$, is counted once.
+
+At $J=0$, all heights equal their residues except that $s$ of the $d$ zero residues are raised to $m$. Their neighbors have residues $a,b$ and the raises preserve both allowable steps. Zero residues are never adjacent. This gives $m\binom ds$ words. When $s=J=0$, heights lie in $[0,m-1]$, so each window count rounds $\ell k/n$ up or down. These are all minimizing words.
+
+\begin{center}\begin{tabular}{l|rrrrrrrrrr|cc}
+Word & \multicolumn{10}{c|}{Normalized heights} & $s$ & $J$\\ \hline
+\texttt{0010100101}&4&2&0&3&1&4&2&0&3&1&0&0\\
+\texttt{0100100101}&4&2&5&3&1&4&2&0&3&1&1&0
+\end{tabular}\end{center}
+The zero residues are five steps apart. Raising one gives the second energy. Raising both increases $L$ by one and yields another minimizer.
+
+\newpage
+\heading{3\quad Counting within the stable range}
+Let $N_s(j)$ count words with parameters $s$ and $J=j$. Define
+\begin{equation}
+ F_d(z,q)=(1+z)^d\prod_{u\ge1}(1+zq^u)^d(1+z^{-1}q^u)^d . \label{product}
+\end{equation}
+Each coefficient of $q$ is a finite Laurent polynomial in $z$. We write $[z^s q^j]$ for coefficient extraction.
+
+\claim{Theorem 3} If $0\le j<h$ and $0\le s<d$, then
+\begin{equation}
+ N_s(j)=m[z^s q^j]F_d(z,q). \label{stable}
+\end{equation}
+For fixed $d$, the ratio $N_s(j)/m$ is therefore independent of the slope $a/m$ in this range.
+
+\claim{Proof} Start at the residue heights. If $|t|\ge2$, then $f_r(t)\ge m$. At total cost $j<h<m$, each site has only the following options.
+\begin{center}\begin{tabular}{lccc}
+\hline Move & Residue & Contribution to $s$ & Cost in $J$\\ \hline
+Keep height & any & 0 & 0\\
+Raise by $m$ & $u$ & $+1$ & $u$\\
+Lower by $m$ & $m-v$, $v\ge1$ & $-1$ & $v$\\ \hline
+\end{tabular}\end{center}
+Since $2j<m$, the upward and downward options occur at disjoint residues. Each residue offers $d$ distinguishable sites, including $d$ possible zero-cost raises. Independent choices give the indicated coefficient of \eqref{product} for fixed $r_0$.
+
+If $u<h$, the neighbors of residue $u$ are $u+a$ and $u+b$. Raising it alone changes the incoming step from $-a$ to $b$ and the outgoing step from $b$ to $-a$. The neighbors of $m-v$ for $1\le v<h$ are $a-v,b-v$, so lowering it alone also preserves admissibility. Moving both ends of an edge in the same direction preserves its increment. An upward and a downward move can be adjacent only if $u+v$ is congruent to $a$ or $b$ modulo $m$. This is impossible when $1\le u+v\le j<h$. Every counted choice is admissible. Multiply by the $m$ possible values of $r_0$.\done
+
+\claim{Proof of Theorem 1} Equation \eqref{split} gives the global minimum at $s=J=0$. If $d>1$, the smallest positive offset from the $s$ term is $2(d-1)$, attained for $s=1,d-1$. It is smaller than $4d$. Adding the corresponding counts $m\binom ds$ and counting the class only once when $d=2$ gives the table. If $d=1$, only $s=0$ occurs. For $h\ge2$, $[z^0q]F_1=1$, which gives the gap 4 and multiplicity $m=n$. For $h=1$, a single symbol of the minority type determines the word up to rotation.\done
+
+\newpage
+\heading{4\quad The first correction}
+\claim{Theorem 4} If $a\ne b$, then for every $0\le s<d$,
+\begin{equation}
+ N_s(h)=m\left([z^s q^h]F_d(z,q)-dh\binom ds\right). \label{boundary}
+\end{equation}
+The correction is strictly positive for every $s$. If $a=b$, coprimality forces $a=b=1$. In that case put $c=\min(2,d)$. Then
+\begin{equation}
+ N_s(1)=2d\left(\binom{d-c}{s-1-c}+\binom{d-c}{s+1}\right). \label{equal}
+\end{equation}
+We use $\binom Dv=0$ when $D\ge0$ and $v$ lies outside $0,\ldots,D$.
+
+\claim{Proof} First let $a\ne b$. Then $2h<m$, so upward and downward moves still use disjoint residues. For a fixed $r_0$, the product counts every choice before the edge constraints are imposed. There are three ways to violate an edge. Each consumes the full positive cost $h$, leaving only zero-cost raises available.
+
+\claim{(i) Raising residue $h$} Its unique zero-residue neighbor must be raised too, since an edge of span $m+h$ is impossible. Raising both preserves the increment. The other neighbor has residue $2h$ and its edge remains admissible. The number of invalid choices is $d\binom{d-1}{s-1}$, with $d$ choices for the exceptional site.
+
+\claim{(ii) Lowering residue $m-h$} The new height is $-h$. Its unique zero-residue neighbor must stay at zero. The other neighbor is $|a-b|$ and gives an allowed step of magnitude $\max(a,b)$. If the zero neighbor is raised, $s$ of the other $d-1$ zero sites must also be raised. This gives $d\binom{d-1}{s}$ invalid choices.
+
+\claim{(iii) Adjacent opposite moves of positive cost} Adjacency forces $u+v=h$, since the other positive residue distance is $\max(a,b)>h$. The new increment differs from the old one by $2m$ in absolute value, making the edge invalid. For each $1\le u<h$ and each raised site, exactly one direction leads to the designated lowered residue. This gives $d(h-1)\binom ds$ choices.
+
+The edge argument of Section 3 excludes any other violation. The three cases are disjoint. Their sum is $dh\binom ds$ by Pascal's identity, proving \eqref{boundary}. Finally, for $a=b=1$, a single site of residue 1 must pay the unit cost. Its $c$ distinct zero-residue neighbors coincide into one when $n=2$. An upward move forces all $c$ neighbors up, and a downward move forces all to stay. Choosing among the remaining zeros gives the two binomial coefficients in \eqref{equal}. Multiply by $d$ exceptional sites and two initial residues.\done
+
+\claim{A failed extension} For $n=10,k=4$, one has $d=h=2$ and $m=5$. Extending \eqref{stable} to $s=0,j=2$ predicts $5[z^0q^2]F_2=45$ words. The correction is $5\cdot2\cdot2=20$, leaving exactly 25.
+
+\newpage
+\heading{5\quad An example and a statistical interpretation}
+For $n=21,k=9$, the parameters $(d,a,b,m,h)$ are $(3,3,4,7,3)$. The first four numeric columns give $N_s(j)$. The final columns compare the unrestricted product at $j=3$ with the exact count.
+\begin{center}\begin{tabular}{ccccccc}
+\hline $s$ & $j=0$ & $j=1$ & $j=2$ & $j=3$ & Product at $j=3$ & Excess\\ \hline
+0&7&63&189&511&574&63\\
+1&21&84&294&588&777&189\\
+2&21&84&294&588&777&189\\ \hline
+\end{tabular}\end{center}
+The minimum energy in class 0 is 72. In classes 1 and 2 it is 76, so the second energy has multiplicity 42. The losses at the boundary occur in the ratio $1:3:3$, as predicted by $\binom 3s$ in \eqref{boundary}.
+
+\claim{Watson's two-sample statistic} Interpret the symbols as the sample labels of two pooled samples with no tied observations. With $S_i=\sum_{u=0}^{i-1}w_u$, the empirical distribution functions differ at pooled rank $i$ by
+\[
+ D_i=S_i/k-(i-S_i)/(n-k)=dH_i/[k(n-k)].
+\]
+Watson's statistic centers these differences \cite{evenzohar}. Since $D_0=D_n=0$, indexing from 0 or 1 gives the same variance. Hence
+\[
+ U^2_{k,n-k}=\frac{k(n-k)}{n^2}\sum_i(D_i-\overline D)^2
+             =\frac{E(w)}{2nk(n-k)} .
+\]
+Under uniform label assignment each word has probability $1/\binom nk$. Counts from distinct pairs $(s,j)$ giving the same energy are added. Even-Zohar related this statistic at coprime sample sizes to sizes of simultaneous core partitions \cite{evenzohar}. The height argument gives finite lower-tail counts for arbitrary common divisor.
+
+\claim{Partition numbers at coprime sizes} For $d=1$, $[z^0q^j]F_1=p(j)$, the partition number. The vanishing net exponent of $z$ means equally many upward costs $u$ and downward costs $v$ are chosen. Sorting $u$ and $v-1$ in decreasing order gives the arm and leg lengths of the diagonal cells of a Ferrers diagram. Each list is strictly decreasing and the total size is $\sum u+\sum v=j$. Reading back the two lists gives the inverse construction. Thus for $a\ne b$ the number up to rotation is $p(j)$ for $j<h$ and $p(h)-h$ for $j=h$. Every orbit has $n$ elements because a repetition would give both symbol counts a common factor.
+
+\claim{Enumeration} The accompanying script checks every nonconstant word of lengths 2 through 18 and all words at $(n,k)=(20,10),(21,9),(22,10)$. These are 1,649,582 words in 156 parameter pairs. For the 2,026 words with $n\le10$, direct window sums from \eqref{energy} also check \eqref{variance}. All checks use integer arithmetic.
+
+\begin{thebibliography}{9}\small
+\bibitem{jenkinson} O. Jenkinson. \href{https://doi.org/10.1142/S179383090900035X}{Balanced words and majorization}. \textsl{Discrete Mathematics, Algorithms and Applications}, 1 (2009).
+\bibitem{evenzohar} C. Even-Zohar. \href{https://doi.org/10.1016/j.jcta.2021.105536}{Sizes of simultaneous core partitions}. \textsl{Journal of Combinatorial Theory, Series A}, 185 (2022), 105536.
+\end{thebibliography}
+\end{document}

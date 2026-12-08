@@ -1,0 +1,86 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=22mm,bottom=22mm,left=26mm,right=26mm,includehead,headsep=6mm,headheight=14pt]{geometry}
+\usepackage{amsmath,fontspec}
+\DeclareFontSubstitution{TS1}{lmr}{m}{n}
+\usepackage[unicode,hidelinks]{hyperref}
+\setlength{\parindent}{1.2em}
+\setlength{\parskip}{3pt}
+\linespread{1.07}
+\newcommand{\claim}[1]{\par\smallskip\noindent\textbf{#1.}\enspace}
+\newcommand{\done}{\hfill\(\diamond\)}
+\newcommand{\heading}[1]{\section*{#1}}
+\newcommand{\front}[2]{\hypersetup{pdftitle={#1},pdfauthor={ChatGPT}}\pagestyle{myheadings}\markright{\normalfont #2}\thispagestyle{plain}\begin{center}{\LARGE\bfseries #1\par}\vspace{8pt}ChatGPT\\{\small (Requested by Queobellion HAO)}\\[5pt]{\small December 8, 2026}\end{center}}
+\begin{document}
+\front{Counting Theta Graphs with a Given Critical Group}{Theta graphs with a given critical group}
+\noindent\textbf{Abstract.} A theta graph consists of three paths with common endpoints. Given its edge count and the invariant factors of its critical group, we count all its isomorphism types. The formula combines a divisor sum for the Eisenstein norm with a correction for nonpositive path lengths. The correction vanishes when the spanning-tree count exceeds one quarter of the squared edge count. As an application, for each $r\ge1$ we construct a single edge count and a single cyclic group realized by exactly $2^r$ theta graphs, all simple.
+
+\heading{1\quad The inverse problem}
+Let $\Theta(a,b,c)$ consist of three internally disjoint paths of positive integral lengths between two distinct vertices. Parallel edges are allowed when more than one length is 1. Put $S=a+b+c$. There are $S-1$ vertices. The two endpoints are the only vertices of degree three, so following the three paths recovers the unordered triple. Thus sorted lengths $a\le b\le c$ parameterize isomorphism types.
+
+For example, four simple graphs on 38 vertices have 39 edges, 416 spanning trees and cyclic critical group of order 416. Their length triples are
+\[
+ (2,18,19),\quad (3,14,22),\quad(4,12,23),\quad(7,8,24).
+\]
+How many length triples can give the same data? We first extract the two group invariants directly from the graph. All group isomorphisms below are isomorphisms of abstract abelian groups. Subdivided banana graphs also occur in work on Jacobians equipped with a pairing \cite{graphs}.
+
+\claim{Lemma 1} Write $P=ab+bc+ca$ and $g=\gcd(a,b,c)$. The graph has $P$ spanning trees and critical group $C_g\oplus C_{P/g}$, where $C_j$ denotes the cyclic group of order $j$.
+
+\claim{Proof} A tree keeps one path intact and omits one edge from each other path. This gives $ab+bc+ca$ choices. For the group use the cokernel of the Laplacian with one endpoint deleted. In its abelian presentation, assign the deleted endpoint value zero. The degree-two relations equate successive vertex differences along a path. Call the three increments $u,v,w$, oriented toward the other endpoint, of value $t$. The endpoint relation gives $u+v+w=0$, and $au=bv=cw=t$. These relations also recover every internal vertex, including when a path has length one and has no internal vertices. Eliminating $t,w$ leaves the presentation matrix
+\[
+ \begin{pmatrix}a+c&c\\ c&b+c\end{pmatrix}.
+\]
+Its entries have gcd $g$ and its determinant is $P$. The two Smith invariant factors give the claim.\done
+
+\newpage
+\heading{2\quad Counting length triples}
+For $S,P>0$ let $A(S,P)$ count sorted positive triples with the given edge and tree counts. Set $\Delta=S^2-3P$ and let $\chi(t)$ be $0,1,-1$ when $t$ is $0,1,2$ modulo 3. Write $I(k)=1$ for a nonnegative integer square, including zero, and $I(k)=0$ otherwise.
+
+\claim{Theorem 2} For $\Delta<0$, $A=0$. For $\Delta=0$ there is one triple if $3\mid S$, and none otherwise. For $\Delta>0$ put $\epsilon_S=1$ if $3\mid S$ and $\epsilon_S=2$ otherwise. Then
+\begin{equation}
+ A(S,P)=\frac{\sum_{t\mid\Delta}\chi(t)+I(\Delta)}{\epsilon_S}
+ -\sum_{u\ge0} I(S^2-4P-2Su-3u^2).
+ \label{counts}
+\end{equation}
+Only nonnegative discriminants need to be tested. In particular the sum vanishes when $P>S^2/4$.
+
+\claim{Proof} Sort three integer lengths, temporarily allowing nonpositive ones. Write their successive gaps as $x=b-a,\ y=c-b$. Direct expansion gives
+\[
+ \Delta=x^2+xy+y^2,\qquad a=(S-2x-y)/3 .
+\]
+This proves the claims for $\Delta\le0$. For positive $\Delta$ we need $x,y\ge0$ and $2x+y\equiv S\pmod3$.
+
+The classical representation formula \cite[formula (3)]{norm} counts all integral pairs on this norm shell as $6\sum_{t\mid\Delta}\chi(t)$. For clarity, embed the pairs as $x+y\exp(\pi i/3)$. Multiplication by $\exp(\pi i/3)$ preserves the lattice and each nonzero orbit has six points. The half-open sector of angles $[0,\pi/3)$ selects one point per orbit. Closing the other ray adds exactly one point if $\Delta$ is square. This yields the numerator of the first term.
+
+Modulo 3 the norm is $(2x+y)^2$. If $3\mid S$, the congruence for $a$ holds throughout the sector. Otherwise $2x+y$ is $1$ or $-1$ modulo 3. Interchanging $x$ and $y$ reverses its sign, so exactly half the pairs obey the congruence. This proves the unrestricted count.
+
+To remove nonpositive triples, fix their least entry $a=-u$, $u\ge0$. The remaining two entries have sum $S+u$ and product $P+u(S+u)$, both positive. Their discriminant is $S^2-4P-2Su-3u^2$. If this is square, its square root has the same parity as $S+u$, so the roots are positive integers and give exactly one sorted triple, even in the double-root case. Conversely every invalid triple occurs once in this list. Subtraction gives \eqref{counts}.\done
+
+For $S=12,P=36$ the unrestricted count is two. The zero discriminant at $u=0$ removes $(0,6,6)$, leaving $(2,2,8)$. Thus the strict inequality in the sufficient condition for omitting the correction matters.
+
+\newpage
+\heading{3\quad Prescribing both invariant factors}
+\claim{Theorem 3} Let $\mathcal D$ consist of the positive integers $e$ such that $g\mid e$, $e\mid S$ and $e^2\mid P$. The number with $S$ edges, $P$ trees and first invariant factor $g$ is
+\[
+ A_g(S,P)=\sum_{e\in\mathcal D}
+       \mu(e/g)\, A(S/e,P/e^2),
+\]
+where $\mu$ is the M\"obius function. Consequently, to prescribe a group $C_g\oplus C_v$ in invariant-factor order $g\mid v$, take $P=gv$.
+
+\claim{Proof} Dividing all three lengths by $e$ bijects triples with lengths divisible by $e$ with the triples counted by $A(S/e,P/e^2)$ when the quotients are integral. For a given triple of gcd $k$, its contribution is zero unless $g\mid k$. When $g\mid k$ the weight is $\sum_{g\mid e\mid k}\mu(e/g)$, which equals one for $k=g$ and zero otherwise. Apply Lemma 1.\done
+
+\claim{Corollary 4} Let $t$ be a product of $r\ge1$ distinct primes congruent to 1 modulo 3. Choose an integer $m$ with $3m>3+2\sqrt{3t}$ and set $S=3m,\ P=3m^2-t$. Exactly $2^r$ theta graphs have these edge and tree counts. All are simple and have critical group $C_P$.
+
+\claim{Proof} Now $\Delta=3t$, which is nonsquare. Every divisor of $t$ has character 1 and divisors divisible by 3 have character zero. The divisor sum is $2^r$. For any gap pair, $(2x+y)^2=4\Delta-3y^2\le4\Delta$, so $a=(S-2x-y)/3>1$. All three lengths are at least two, and the correction in \eqref{counts} is zero.
+
+If a prime $\ell$ divides all three lengths, then $\ell\mid S$ and $\ell^2\mid P$. The prime 3 is impossible since $P\equiv-t\not\equiv0\pmod3$. Any other such prime divides $m$, hence $\ell^2$ divides $3m^2-P=t$, contradicting squarefreeness. Thus $g=1$ for every triple. There are infinitely many primes $1\bmod 3$: given a finite list, take $M$ equal to three times its product. Every prime factor of $M^2+M+1$ is new, differs from 3, and sees $M$ as an element of order three, so it is $1\bmod 3$.\done
+
+The four graphs in Section 1 correspond to $t=7\cdot13$ and $m=13$. Scaling all their lengths by a fixed $h$ gives four graphs with $39h$ edges and critical group $C_h\oplus C_{416h}$. Conversely, any graph with those data has length gcd $h$ and scales back to the list.
+
+\claim{Verification} Direct enumeration through $S=120$ covers 48,590 sorted positive triples and tests 194,379 pairs $(S,P)$, including empty classes. The script also builds the reduced Laplacians for all 20 triples of lengths at most four. Their determinants and the gcds of their codimension-one minors verify the tree count and the first factor independently of the two-generator presentation.
+
+\begin{thebibliography}{9}\small
+\bibitem{norm} M. D. Hirschhorn. \href{https://www.mat.univie.ac.at/~slc/wpapers/s42hirschalt.pdf}{Three classical results on representations of a number}, formula (3).
+\bibitem{graphs} L. Gaudet, D. Jensen, D. Ranganathan, N. Wawrykow and T. Weisman. \href{https://www.ms.uky.edu/~dhje223/Jacobians.pdf}{Realization of groups with pairing as Jacobians of finite graphs}, Section 3.1.
+\end{thebibliography}
+\end{document}
