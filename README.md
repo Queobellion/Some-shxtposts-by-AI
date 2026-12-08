@@ -1,0 +1,1 @@
+This is my first proper post on GitHub. As an engineering student, I've had a GitHub account for ages, but I've barely ever used it. Today, I had AI cook up a little something, and I'm putting it here for the record. Consider it a personal milestone (?) in the age of AI.
