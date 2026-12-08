@@ -8,4 +8,4 @@ Today, I gave AI free rein to cook up some academic shxtposts, and I'm putting t
 
 **None of the mathematical results have been verified by me, and I make no claims regarding their correctness or originality.** This is an experiment, not a serious academic publication.
 
-Consider it a personal milestone (?) in the age of AI.
+Consider it a personal *milestone (?)* in the age of AI.
