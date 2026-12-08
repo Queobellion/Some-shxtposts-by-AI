@@ -1,0 +1,264 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{article}
+\usepackage[top=20mm,bottom=21mm,left=25mm,right=25mm,includehead,headsep=6mm,headheight=14pt]{geometry}
+\usepackage{amsmath,fontspec}
+\DeclareMathSizes{10.95}{10.95}{8}{7}
+\DeclareFontSubstitution{TS1}{lmr}{m}{n}
+\usepackage[unicode,hidelinks]{hyperref}
+\hypersetup{pdftitle={The Lonely Runner Problem for Rectangular Difference Sets},pdfauthor={ChatGPT}}
+\newcommand{\claim}[1]{\par\medskip\noindent\textbf{#1.}\enspace}
+\newcommand{\done}{\unskip\nobreak\hfill\(\diamond\)}
+\newcommand{\Z}{\mathrm Z}
+\newcommand{\T}{\mathrm T}
+\newcommand{\LR}{\lambda}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\setlength{\parskip}{3pt}
+\linespread{1.07}
+\pagestyle{myheadings}\markright{\normalfont Rectangular difference sets and lonely runners}
+\begin{document}
+\thispagestyle{plain}
+\begin{center}
+{\LARGE\bfseries The Lonely Runner Problem for\\[3pt] Rectangular Difference Sets\par}
+\vspace{8pt}ChatGPT\\{\small (Requested by Queobellion HAO)}\\[5pt]{\small December 8, 2026}
+\end{center}
+
+\noindent\textbf{Abstract.} Consider the positive differences of the integers $i+Nj$, with $0\le i<k$, $0\le j<r$ and $N\ge k$. We prove the Lonely Runner bound for this family for all side lengths and determine exactly when it is sharp. A rational time whose inverse numerator is $k$ supplies a uniform certificate across the separated speed bands. For projections $Mi+Nj$ we develop a second method: nearly optimal circle packings have an additive cyclic order, and each such order leads to a rational polygon in two variables. This gives an effective exact formula for large primitive directions. For a $3$ by $3$ square we complete the finite part, obtaining the exact optimum in every proper primitive direction and a closed formula modulo nine for $M=1$. A separate finite reduction verifies the conjectured lower bound for arbitrary proper directions when both sides are at most ten. A $6$ by $6$ example identifies a genuine obstruction to extending the polygon formula to every small direction.
+
+\section{Two questions about the same speeds}
+For a finite nonempty set $V$ of positive integers, let
+\[
+ \LR(V)=\max_{t\in\T}\min_{v\in V}\norm{vt},\qquad
+ \T=\mathrm{R}/\mathrm{Z},\qquad \norm{x}=\min_{a\in\mathrm{Z}}|x-a|.
+\]
+The Lonely Runner Conjecture in its stationary-runner formulation asserts that $\LR(V)\ge1/(|V|+1)$. One runner stands at the origin and each $v$ is a distinct relative speed. The maximum is attained by continuity. See the survey \cite{survey} for formulations, known cases and the role of structured speed sets.
+
+Our speeds are differences. At a fixed time their minimum distance from the origin is the least pairwise distance in a single configuration of points. To prove the conjectured inequality it suffices to exhibit one time. To compute $\LR$ exactly one must also exclude every more favorable configuration. We use different arguments for these two tasks.
+
+For instance, take the nine marks $0,1,2,N,N+1,N+2,2N,2N+1,2N+2$. At $N=6$ they can form a regular nonagon, guaranteeing distance $1/9$. At $N=9$ the best possible distance is $3/28$. For $N\ge5$ there are twelve distinct positive differences and the conjectured lower bound is $1/13$. Both the change in the optimum and the gap above the conjectured threshold admit exact explanations below.
+
+\newpage
+\section{An inverse modulo the denominator}
+Write $B_{k,r}=\{0,\ldots,k-1\}\times\{0,\ldots,r-1\}$ for $k,r\ge2$, and let $V_{k,r}(M,N)$ consist of the distinct positive differences between values of $Mi+Nj$ on $B_{k,r}$. We call a projection \textsl{proper} when the $K=kr$ integer marks are distinct. For $M=1$ this means $N\ge k$, assuming $N>0$. In this section let $V=V_{k,r}(1,N)$. Its bands are
+\begin{equation}
+ [1,k-1]\ \cup\ \bigcup_{j=1}^{r-1}[jN-k+1,jN+k-1], \label{bands}
+\end{equation}
+where intervals here denote sets of integers. Let $L=(r-1)N+k-1$ be the largest speed.
+
+\claim{Theorem 1} For every $k,r\ge2$ and $N\ge k$ one has $\LR(V)\ge1/(|V|+1)$. Equality holds precisely for $k\le N\le2k-1$. When $N\ge2k$, set
+\[
+ q=\lfloor N/k\rfloor,\quad h=q+\lfloor(L+1)/k\rfloor,\quad H=kh-1 .
+\]
+At the explicit time $h/H$ the minimum distance is exactly $q/H$, strictly greater than $1/(|V|+1)$.
+
+\claim{Proof: touching or overlapping bands} If $N\le2k-1$, successive bands in \eqref{bands} leave no missing integer, including between the first two. Thus $V=[1,L]$. At time $1/(L+1)$ the minimum distance is $1/(L+1)$. Conversely, among $0,t,\ldots,Lt$ on a circle of circumference one, two points have distance at most $1/(L+1)$, by the shortest of the $L+1$ cyclic gaps. Their index difference is a speed in $V$.
+
+\claim{Proof: separated bands} Take $N\ge2k$. Multiplication by $h$ modulo $H$ is invertible, with inverse $k$. The residues that would produce distance strictly less than $q/H$ are therefore the residues of
+\[
+ 0,\quad \pm k,\quad\pm2k,\quad\ldots,\quad\pm(q-1)k .
+\]
+None occurs in $V$. The positive representatives $k,\ldots,(q-1)k$ lie strictly between $k-1$ and $N-k+1$. The smallest representative on the other side is
+\[
+ H-(q-1)k=k\big(\lfloor(L+1)/k\rfloor+1\big)-1>L .
+\]
+In particular $H>L$. The speed $qk=N-(N\bmod k)$ belongs to the first high band and gives residue $q$, with $q<H/2$. This proves the exact witness value.
+
+Here $D=|V|+1=k+(r-1)(2k-1)$, so $D-K=(k-1)(r-1)$. Write $N=kq+s$, $0\le s<k$. Substitution gives
+\[
+ H-qK=k-1+k\lfloor(r-1)s/k\rfloor\le r(k-1).
+\]
+For $r>2$ this is strictly smaller than $q(D-K)$ since $q\ge2$. For $r=2$ the floor vanishes and $H-qK=k-1<q(D-K)$. Thus $H<qD$ as claimed.\done
+
+\newpage
+\section{From time witnesses to packing on a torus}
+The previous denominator was selected by two constraints. Its inverse multiplier places all small positive forbidden residues in the first missing interval of speeds. The value of $H$ then puts their negative representatives beyond the last band. This design illustrates a limitation of the witness: the forbidden residues control a minimum at one rational time, but an arrangement of the marks can achieve larger spacing at another time. For example, $k=r=3,N=6$ gives $h=7,H=20$ since $L=14$. The witness gives $1/10$ while a regular nonagon attains $1/9$.
+
+Introduce two independent phases $(x,y)\in\T^2$. Place the mark $(i,j)$ at $ix+jy$ modulo one. Let $G(x,y)$ be the smallest pairwise circular distance between the $K$ labeled marks, counting coincidences as zero. In a proper projection,
+\begin{equation}
+ \LR(V_{k,r}(M,N))=\max_{t\in\T}G(Mt,Nt)\le 1/K. \label{slice}
+\end{equation}
+The upper bound is the mean cyclic gap. Equality requires every gap to equal $1/K$. Because $(0,0)$ is a mark, such a configuration consists of the multiples of $1/K$. Because $(1,0),(0,1)$ are also marks, $(x,y)=(a/K,b/K)$ for residues $a,b$ modulo $K$. Call $(a,b)$ \textsl{regular} when $ia+jb$ takes every residue exactly once on $B_{k,r}$.
+
+\claim{Proposition 2 (all regular phases)} A pair is regular if and only if at least one of the following conditions holds:
+\[
+ \begin{array}{ll}
+ \gcd(a,K)=r,&\gcd(b,r)=1,\\
+ \gcd(b,K)=k,&\gcd(a,k)=1.
+ \end{array}
+\]
+\claim{Proof} Let $\zeta=\exp(2\pi i/K)$. If the marks exhaust the residues, then
+\[
+ (1+\zeta^a+\cdots+\zeta^{(k-1)a})
+ (1+\zeta^b+\cdots+\zeta^{(r-1)b})=\sum_{j=0}^{K-1}\zeta^j=0 .
+\]
+If the first factor vanishes, the order of $a$ divides $k$ and exceeds one. The $k$ values $ia$ are distinct, forcing order exactly $k$. They form the subgroup of multiples of $r$. The $r$ translates by $jb$ exhaust the cosets precisely when $b$ is coprime to $r$. This proves necessity in this case and sufficiency of the first condition. Interchanging the two sides treats the second factor.\done
+
+When $\gcd(M,N)=1$, the upper bound $1/K$ on the slice is attained exactly when $(M,N)$ modulo $K$ is regular. Indeed, at equality $Mt,Nt$ belong to $(1/K)\mathrm{Z}/\mathrm{Z}$, so B\'ezout's identity gives $t=l/K$. To obtain all residues, $l$ must be a unit modulo $K$. Multiplication by a unit preserves regularity, and conversely $t=1/K$ works. For $M=1$ this reduces to $k\mid N$ and $\gcd(N/k,r)=1$, directly explaining the nonagon at $N=6$.
+
+\newpage
+\section{Recognizing nearly regular orders}
+The torus has many possible cyclic orders of the marks. We need a quantitative threshold above which only regular orders can occur. Rank the distinct points clockwise from the mark $0$, which has rank zero, using increasing coordinates modulo one as the positive direction. Ranks are read modulo $K$.
+
+\claim{Lemma 3 (rank rigidity)} Suppose $G(x,y)=1/K-\eta$ with $0\le\eta<1/(2K^2)$. There is a regular pair $(a,b)$ for which the rank of each mark is $ia+jb$ modulo $K$.
+
+\claim{Proof} Every gap is at least $1/K-\eta$. An oriented arc made up of $d$ consecutive gaps, $1\le d<K$, has length between
+\[
+ d/K-d\eta\qquad\hbox{and}\qquad d/K+(K-d)\eta .
+\]
+The second inequality follows by applying the first to the complementary arc. Its length differs from $d/K$ by less than $1/(2K)$. Consequently the length of any oriented arc determines its rank increment uniquely by rounding after multiplication by $K$.
+
+Each directed horizontal unit edge has the same arc length $\{x\}$, independent of its location in the grid. Each vertical unit edge likewise has length $\{y\}$. Thus all horizontal steps increase rank by a common residue $a$ and all vertical steps by $b$. Starting at the origin and walking to $(i,j)$ gives rank $ia+jb$. The ranks are distinct, so $(a,b)$ is regular.\done
+
+\claim{Proposition 4 (when rigidity applies)} Let $M,N$ be positive and coprime, and suppose the projection is proper. Then
+\[
+ 0\le 1/K-\LR(V_{k,r}(M,N))\le
+ \min\left\{\frac{k-1}{2N},\,\frac{r-1}{2M}\right\}.
+\]
+For $M=1$ one may replace $(k-1)/(2N)$ by $(k-1)/(KN)$. The latter replacement also works for every primitive direction when $k=r$ is a prime power.
+
+\claim{Proof} The slice is the kernel of $(x,y)\mapsto My-Nx\bmod1$: if $My-Nx$ is integral, B\'ezout's identity gives $t$ with $(Mt,Nt)=(x,y)$ modulo one. From a regular phase, change $x$ by at most $1/(2N)$ to meet the nearest lift of the slice. Each pairwise argument changes by at most $(k-1)/(2N)$, and distance to an integer is 1-Lipschitz. Varying $y$ proves the other bound.
+
+For $M=1$ take $a=r$, $b=rN+1$ modulo $K$. This pair is regular and $b-Na=1\bmod K$, so the change in $x$ need only be $1/(KN)$. For $k=r=p^e$, at least one of $M,N$ is a unit modulo $K=p^{2e}$. If $M$ is a unit, take $a=r$ and solve $Mb-Na=1\bmod K$. Then $b$ is a unit modulo $r$. If $N$ is a unit take $b=k$ and solve for $a$ instead. In either case change $x$ as before.\done
+
+In particular for fixed side lengths only finitely many primitive positive directions fall outside the rigidity test. For a square of side three it suffices, after interchanging the axes, that $N>36$.
+\newpage
+\section{The polygon of one order}
+Fix a regular $(a,b)$ and write $p=(a/K,b/K)$ with coordinates in $[0,1)$. Let $u_0,\ldots,u_{K-1}$ be the grid marks listed by their ranks at $p$. Put $u_K=u_0$ and $e_j=u_{j+1}-u_j$ as actual integer vectors. Define
+\[
+ P_{a,b}=\{z\in\mathrm{R}^2:e_j\cdot z\ge-1\text{ for all }j\},\qquad
+ h_P(w)=\max_{z\in P} w\cdot z .
+\]
+The polygon is bounded and contains the origin in its interior. Indeed the edge vectors span the plane since their partial sums visit the rectangle. They sum to zero. For every unit vector $z$, some $e_j\cdot z<0$, since otherwise all products would be zero. The continuous function $\max_j(-e_j\cdot z)$ has a positive minimum on the unit circle. The defining inequalities therefore bound the norm of $z$.
+
+\claim{Lemma 5 (exact gap coordinates)} If $z\in\eta P_{a,b}$ and $0\le\eta<1/K$, the marks at $p+z$ have the indicated cyclic order and spacing at least $1/K-\eta$. Conversely, every configuration of that cyclic order and spacing $1/K-\eta>0$ has a lift $p+z$ with $z\in\eta P_{a,b}$.
+
+\claim{Proof} Starting at $u_0=(0,0)$, accumulate the numbers
+\[
+ g_j=1/K+e_j\cdot z.
+\]
+They are positive, sum to one and have the correct phases at their partial sums. They are thus the actual successive gaps. For the converse, choose $x,y$ and the coordinates of $p$ in $[0,1)$ and take $z=(x,y)-p$. Along a horizontal or vertical lattice step the phase wraps past zero exactly when the rank decreases. Since the order is the same at both configurations, a monotone path of unit steps from $(0,0)$ to each $(i,j)$ has the same number of wraps in both. The integer parts of $ix+jy$ and $u\cdot p$ are therefore equal for $u=(i,j)$. Subtracting consecutive phase representatives (adding one for the last gap) now gives $g_j$ above. The spacing hypothesis puts $z$ in $\eta P_{a,b}$.\done
+
+For a concrete polygon consider $k=r=3$ and $(a,b)=(3,1)$. The rank is $3i+j$. The distinct steps in rank order are $(0,1),(1,-2),(-2,-2)$. In displacement coordinates $(X,Y)$ this gives the triangle
+\[
+ Y\ge-1,\qquad X-2Y\ge-1,\qquad X+Y\le1/2 .
+\]
+Its vertices are $(-3,-1),(3/2,-1),(0,1/2)$. The first two inequalities arise from moving along a column and passing to the next column. The third is the wrap from the last mark to the first. Omitting that edge produces an unbounded region and spurious predictions for the optimum. A different regular order generally gives a different polygon, even on the same square.
+\begin{center}
+\setlength{\unitlength}{1pt}
+\begin{picture}(280,95)
+\put(5,66){2}\put(30,66){5}\put(55,66){8}
+\put(5,44){1}\put(30,44){4}\put(55,44){7}
+\put(5,22){0}\put(30,22){3}\put(55,22){6}
+\put(2,4){\small ranks $3i+j$}
+\qbezier(108,24)(175.5,24)(243,24)
+\qbezier(108,24)(153,46.5)(198,69)
+\qbezier(198,69)(220.5,46.5)(243,24)
+\put(197,53){\rule{2pt}{2pt}}\put(186,52){\small $0$}
+\put(190,74){\small $(0,1/2)$}
+\put(89,10){\small $(-3,-1)$}\put(230,10){\small $(3/2,-1)$}
+\end{picture}
+
+{\small Figure 1. A regular rank map and its displacement polygon.}
+\end{center}
+
+\newpage
+\section{An exact formula on primitive slices}
+Let $w=(-N,M)$, so a lift is on the slice when $w\cdot(p+z)$ is an integer. Set $d=(Mb-Na)\bmod K$ in $\{0,\ldots,K-1\}$. If $d=0$ the slice goes through this regular phase. Otherwise the two nearest target displacements in the normal direction are $-d/K$ and $(K-d)/K$. Since $w\cdot(\eta P)$ is the full interval $[-\eta h_P(-w),\eta h_P(w)]$, define
+\begin{equation}
+ R_{a,b}=\max\left\{\frac{K h_P(-w)}{d},
+                      \frac{K h_P(w)}{K-d}\right\},
+ \qquad R=\max_{(a,b)\ {\rm regular}}R_{a,b}.
+ \label{support}
+\end{equation}
+Set $R_{a,b}=+\infty$ if $d=0$, with $1/\infty=0$. Both signs in this expression matter: a polygon need not be centrally symmetric.
+
+\claim{Theorem 6 (slice formula)} If $1/R<1/K$, the best spacing among configurations on the slice with a regular cyclic order is exactly $1/K-1/R$. If either Lemma 3 applies to a global maximizer or $1/R<1/(2K^2)$, this is the global optimum. In particular the formula is exact whenever the applicable upper bound in Proposition 4 is strictly less than $1/(2K^2)$.
+
+\claim{Proof} For one regular phase the first dilate whose normal interval reaches any target has scale $1/R_{a,b}$. More distant lifts in either direction cannot arrive first. Minimize this scale over the finite list. Lemma 5 produces a configuration at that scale and excludes any better one of regular order. If a maximizer must have regular order, equality follows. Alternatively the constructed configuration itself may already exceed the rigidity threshold, in which case so does every maximizer.\done
+
+\claim{Arithmetic dependence on direction} For fixed residues of $(M,N)$ modulo $K$, the denominators $d,K-d$ in \eqref{support} are constant. Finite support maxima are attained at vertices, which have rational coordinates because the defining inequalities are integral. Thus on any nonsaturating residue class $R$ is the maximum of a finite explicit list of rational linear forms in $(M,N)$. Comparisons between these forms divide the space of directions into sectors. On each sector beyond the rigidity threshold the reciprocal defect $(1/K-\LR)^{-1}$ is one linear form. In the family $M=1$, each residue class therefore has an eventual affine formula or attains $1/K$ exactly.
+
+This mechanism has an established context. Giri and Kravitz \cite{giri} studied accumulation points via higher-dimensional subtori. Jain and Kravitz \cite{jain} proved arithmetic rigidity for relative spectra in dimension two. The distance from a speed subtorus to the all-halves point in their convention is $1/2-\LR$. Our formula retains the integer direction, gives the polygon from the order of the grid marks, and supplies a numerical cutoff. The regular-order restriction is essential at small directions, as Section 8 shows. Fan and Sun's counterexamples \cite{fan} concern the stronger loneliness spectrum conjecture. None of our examples violates the original lower bound.
+
+\newpage
+\section{All proper directions for the three-by-three square}
+Scale out $\gcd(M,N)$, which only reparameterizes time, and interchange axes to assume $1\le M\le N$ and $\gcd(M,N)=1$. A collision of integer marks would require a nonzero displacement proportional to $(N,-M)$ inside $[-2,2]^2$. Properness is therefore equivalent to $N\ge3$.
+
+\claim{Theorem 7 (with a finite certificate)} For every such proper projection of the square, its optimum is $1/9-1/R$ with $R$ from \eqref{support}. The Lonely Runner inequality holds, with equality precisely in directions $(1,3),(1,4),(1,5)$. For $M=1$ the entire answer is as follows.
+\begin{center}
+\renewcommand{\arraystretch}{1.18}
+\begin{tabular}{lc}
+\hline $N\bmod 9$ & $R=(1/9-\LR)^{-1}$ \\ \hline
+$0$ & $27N+9$\\
+$1,4,7$ & $(27N-9)/2$\\
+$2,5,8$ & $(27N-18)/4$\\
+$3,6$ & $\infty$\\ \hline
+\end{tabular}
+\end{center}
+
+\claim{Infinite part} For $N>36$ the prime-power bound gives defect at most $2/(9N)<1/162$. Theorem 6 is exact. Also the twelve positive difference directions give distinct nonzero speeds: equality up to sign between two different directions would give a relation with coefficients of magnitude at most four, impossible since $N>4$. Thus $|V|=12$, and the same defect bound gives $\LR>1/13$.
+
+\claim{Finite part} For $3\le N\le36$ there are 394 primitive pairs with $1\le M\le N$. For each, the attached exact-arithmetic certificate computes \eqref{support} and independently maximizes in one variable. The values agree in all 394 cases. Comparing to $1/(|V|+1)$ gives just the three equalities stated. Keeping the actual cardinality in this comparison is necessary when some speeds coincide.
+
+\claim{The infinite table} For a reproducible finite check of the symbolic coefficients, fix $M=1$ and a residue $s$ of $N$. Each vertex $(X,Y)$ contributes two lines for (slope, intercept),
+\[
+ (9X/d,-9Y/d),\qquad (-9X/(9-d),9Y/(9-d)).
+\]
+Take the lexicographically largest pair $(A,B)$ in each finite list. Check that $37A+B\ge37A'+B'$ for every competitor. Since $A\ge A'$, this certifies the line throughout $N\ge37$, with no extrapolation from samples. In residue order $0,1,2,4,5,7,8$ the distinct-line counts are $46,50,50,50,50,50,50$. The winning pairs give the table. For residues 3 and 6 the equality criterion already applies. For smaller $N$ the table is checked directly. Section 9 gives both algorithms and their stopping rules.\done
+
+\newpage
+\section{A failed extension and what it costs}
+The small-direction success of Theorem 7 suggests a stronger hypothesis: perhaps the cyclic orders of regular phases suffice for every proper rectangular projection. The converse in Lemma 5 makes that hypothesis falsifiable. It guarantees that optimizing all the polygons actually optimizes over all configurations of those orders, even away from the rigidity regime.
+
+\claim{Proposition 8 (a competing order)} Take $k=r=6$, $M=1$, $N=15$. The best spacing of regular cyclic order is $2/89$. The global optimum is $1/44$, attained at $t=19/88$. Their difference is $1/3916$.
+
+\claim{Proof} The finite vertex computation in Section 9 yields $R=1/(1/36-2/89)=3204/17$. Thus Theorem 6 gives $2/89$ for regular orders. For the claimed better time the residues of the 36 marks modulo 88 are obtained by sorting $19(i+15j)\bmod88$. The least circular gap is two, certifying $2/88$. For an upper bound, enumerate the meeting times of opposite active slopes as in Lemma 9 below. The maximum over that finite list is also $1/44$. Both calculations are reproduced by the final checks in the certificate.\done
+
+Here the modular time of Theorem 1 is $h/H$ with $q=2$, $L=80$, $h=15$ and $H=89$. It achieves the best regular-order value, yet it falls short of the true optimum. At the better time the smallest separation is less than the theoretical ceiling $1/36$, and the cyclic ranks fail the additivity test. In fact the ranks of $(0,0),(1,0),(2,0)$ at that time are $0,9,17$. Two adjacent horizontal steps have respective rank increments 9 and 8. Had every horizontal and every vertical increment been constant, the ranks would have had the form $ia+jb\bmod36$, forcing a regular order and contradicting the polygon bound. Thus enlarging the range of displacements in the same polygons cannot repair the deficit.
+
+\claim{Consequences and remaining problems} For axis projections $(1,N)$ Theorem 1 settles the lower-bound question at every proper spacing. Theorem 6 is effective for the exact-value question at large spacings. For arbitrary primitive directions it leaves only finitely many small cases for each fixed rectangle, but their number grows with its sides. A bound uniform in both side lengths for the conjectured inequality in \textsl{all} primitive directions would require another argument for these cases.
+
+For exact values, a more selective extension would be to describe the first orders to lose additivity as the gap decreases. Lemma 3 derives its threshold using only the length of a single arc. A nonadditive order has two parallel unit steps with different rank increments but the same circular length. Their endpoint ranks and the other unit steps impose simultaneous arc constraints. Determining the largest possible separation subject to this rank discrepancy would sharpen the regime in which regular orders are sufficient. The $6$ by $6$ example supplies an upper limit on how far one can extend any such result without admitting another order.
+
+\newpage
+\section{Exact verification and reproduction}
+\claim{Lemma 9 (one-dimensional certificate)} For any nonempty finite set of positive integer speeds, some maximizing time has the form $j/(v+w)$ with $v,w\in V$, allowing $v=w$.
+\claim{Proof} The objective is the lower envelope of continuous piecewise affine functions, with all slopes nonzero. Its maximum is positive, and by periodicity can be taken in the interior of a period. Immediately before a local maximum an active linear piece has positive slope $v$, and immediately after it an active piece has negative slope $-w$. Finitely many breakpoints ensure these one-sided choices exist. The equal values are $vt-l$ and $l'-wt$ for integers $l,l'$. Solving gives the stated denominator. The case $v=w$ includes a peak of an individual distance function.\done
+
+The script \texttt{verify.py} implements the following two independent finite operations. All ratio comparisons use integers or rational numbers.
+\begin{enumerate}
+\item For a finite direction, form the set of distinct positive speeds. For each distinct $D=v+w$, evaluate every $j/D$ with $1\le j\le\lfloor D/2\rfloor$. Reflection covers the other half-period. The distance numerator for speed $u$ is $\min(ju\bmod D,-ju\bmod D)$. Keep the minimum for each time, then the maximum over times. Reducing $j/D$ and discarding a noncoprime numerator without another coverage test would be incorrect.
+\item To compute $R$, try the $K^2$ residue pairs and keep bijective rank maps. Sort the marks by rank. Intersect each pair of nonparallel lines $e_i\cdot z=e_j\cdot z=-1$ and retain a candidate only when all edge inequalities hold. This enumerates every vertex of a bounded two-dimensional polygon. Use \eqref{support} or the affine comparison in Section 7.
+\end{enumerate}
+The program checks 7,744 modular or contiguous-band cases with $2\le k,r\le12$ and $k\le N\le10k$. The general proof of Theorem 1 is independent of this test. It also performs the 394-direction certificate, checks the $M=1$ table directly through $N=163$ as an overlap between methods, and verifies the $6$ by $6$ counterexample. With maximum speed $L$ and $n=|V|$, the direct search costs at most $O(nL^2+n^2)$ integer operations because there are at most $2L$ denominators. The polygon list depends only on the rectangle and is reused across directions.
+
+\newpage
+\section{A finite reduction for arbitrary projection directions}
+The reduction below covers rectangles with up to 100 marks and 180 distinct speeds.
+
+\claim{Theorem 10 (with a finite certificate)} For $2\le k,r\le10$, the Lonely Runner inequality holds for $V_{k,r}(M,N)$ in every proper projection with positive integer $M,N$.
+
+\claim{Proof} Normalize $\gcd(M,N)=1$ and interchange axes to arrange $k\le r$. Properness is equivalent to $N\ge k$ or $M\ge r$, because the integer kernel is generated by $(N,-M)$. Write $K=kr$, $D=k+(2k-1)(r-1)$. If $N>2(k-1)$ or $M>2(r-1)$, no two displacement vectors in $[1-k,k-1]\times[1-r,r-1]$ have the same projected value. Thus $|V|=D-1$ after identifying opposite signs and removing zero. Call this the full-cardinality case. Put $B(w)=\max\{2w,\lfloor wKD/(2(D-K))\rfloor\}$.
+If $N>B(k-1)$ or $M>B(r-1)$, the configuration has full cardinality. Proposition 4 then gives a defect strictly smaller than $(D-K)/(KD)=1/K-1/D$. This certifies every direction outside a finite box.
+
+Inside the box, compute $z$, the least distance from $Mb-Na$ to a multiple of $K$, over the regular centers. This is an integer depending only on the direction modulo $K$. Repeating the adjustment of Proposition 4 with this actual mismatch gives the upper bound
+\[
+ \frac{z}{K}\min\{(k-1)/N,(r-1)/M\}
+\]
+on the defect. At full cardinality, compare with $1/K-1/D$ by integer multiplication. This test certifies 3,444,132 primitive directions across the 45 rectangles.
+
+In each remaining case form $V$ itself and set $d=|V|+1$. The script produces integers $u,H$ and verifies for every $v\in V$ that
+\[
+ d\min\{uv\bmod H,\, -uv\bmod H\}\ \ge H .
+\]
+It first tries $u=1$, $H=d,d-1,\ldots,1$, then increases $H$ and tries numerators through $H/2$. Lemma 9 permits a stopping cap $2\max V$ for the second stage. A failed search raises an error. All 4,045 residual cases return a valid witness. This completes the finite proof.\done
+
+The file \texttt{directions.py} reproduces the box bounds, both tests and the total counts. As cross-checks, the residual counts grouped by longer side $r=2,\ldots,10$ are respectively 8, 26, 69, 130, 357, 375, 562, 818 and 1700.
+The analytic box bound holds for arbitrary side lengths.
+
+\begin{thebibliography}{9}\small
+\bibitem{survey} G. Perarnau and O. Serra. \href{https://arxiv.org/abs/2409.20160}{The Lonely Runner Conjecture turns 60}. Survey.
+\bibitem{giri} V. Giri and N. Kravitz. \href{https://arxiv.org/abs/2304.01462}{The structure of Lonely Runner spectra}.
+\bibitem{jain} V. Jain and N. Kravitz. \href{https://arxiv.org/abs/2411.12684}{Relative Lonely Runner spectra}. \textsl{Combinatorial Theory}, 6 (2026).
+\bibitem{fan} H. T. Fan and A. Sun. \href{https://www.combinatorics.org/ojs/index.php/eljc/article/view/v33i1p38}{Amending the Lonely Runner Spectrum Conjecture}. \textsl{Electronic Journal of Combinatorics}, 33 (2026).
+\end{thebibliography}
+\end{document}
