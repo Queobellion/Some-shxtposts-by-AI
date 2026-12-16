@@ -22,6 +22,6 @@ Consider it a personal *milestone (?)* in the age of AI.
 
 *Project terminated!*
 
-The novelty has worn off, and I've got more pressing shit to deal with. My token budget is limited, and I'd rather spend it where it actually matters.
+The novelty has worn off, and I've got more pressing shxt to deal with. My token budget is limited, and I'd rather spend it where it actually matters.
 
 Will this project ever be revived? TBD. *(Maybe never.)*
